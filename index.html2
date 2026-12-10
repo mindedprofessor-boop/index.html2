@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f4eee5">
+<title>For My Sona 💋</title>
+<style>
+  :root{--coffee:#76533d;--deep:#4b3428;--latte:#b99575;--cream:#fbf8f2;--paper:#fffdf9;--soft:#eee3d6}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;font-family:Georgia,'Times New Roman',serif;color:var(--deep);
+    background:radial-gradient(circle at 12% 12%,#fffdf8,transparent 38%),
+    radial-gradient(circle at 88% 82%,#e9ddcf,transparent 40%),linear-gradient(135deg,#f8f4ec,#e9dfd2);
+    overflow-x:hidden}
+  .sparkles{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+  .kiss{position:absolute;top:-70px;opacity:.62;filter:drop-shadow(0 3px 5px #76533d22);animation:fallKiss linear forwards}
+  @keyframes fallKiss{0%{transform:translate3d(0,-8vh,0) rotate(-18deg);opacity:0}
+    12%{opacity:.85}85%{opacity:.8}100%{transform:translate3d(var(--drift,35px),115vh,0) rotate(35deg);opacity:0}}
+  .wrap{position:relative;z-index:1;min-height:100vh;display:grid;place-items:center;padding:24px}
+  .card{width:min(760px,100%);min-height:590px;background:#fffdf9ed;border:1px solid #fff;
+    border-radius:30px;padding:clamp(24px,5vw,52px);box-shadow:0 22px 70px #60452b1c;
+    text-align:center;position:relative;overflow:hidden}
+  .card:before,.card:after{content:"💋";position:absolute;font-size:clamp(34px,7vw,60px);opacity:.12}
+  .card:before{top:18px;left:20px;transform:rotate(-18deg)}.card:after{right:20px;bottom:18px;transform:rotate(18deg)}
+  .eyebrow{letter-spacing:4px;text-transform:uppercase;font:600 11px Arial,sans-serif;color:#9a765a}
+  h1{font-size:clamp(42px,9vw,76px);line-height:1;margin:18px 0;color:#76533d}
+  h2{font-size:clamp(30px,6vw,48px);color:#76533d;margin:12px 0 20px}
+  p{font-size:clamp(17px,2.5vw,20px);line-height:1.75;margin:14px auto;max-width:570px}
+  .bigkiss{font-size:clamp(58px,12vw,100px);margin:8px 0;display:block;animation:pulse 1.8s infinite}
+  @keyframes pulse{50%{transform:scale(1.1)}}
+  .divider{color:#a98668;letter-spacing:10px;margin:24px}
+  .buttons{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:30px}
+  button{border:0;border-radius:999px;padding:14px 23px;font:600 14px Arial,sans-serif;cursor:pointer;transition:.2s}
+  button:hover{transform:translateY(-3px)}
+  .primary{background:linear-gradient(120deg,#76533d,#b99575);color:white;box-shadow:0 8px 20px #76533d30}
+  .secondary{background:#eee5da;color:#684a36}
+  .page{display:none;animation:appear .55s ease}.page.active{display:block}
+  @keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  .note{background:#f7f1e8;border:1px dashed #c5a98d;border-radius:20px;padding:20px;margin:24px auto;max-width:560px}
+  .signature{font-style:italic;color:#927052;font-size:22px;margin-top:25px}
+  .counter{font:12px Arial,sans-serif;color:#9b8067;margin-top:22px;letter-spacing:2px}
+  .tiny{font:12px Arial,sans-serif;color:#927b65;margin-top:12px}
+  /* Full-screen falling kisses, shown only on page 3 */
+  body.page-three .sparkles{z-index:20}
+  @media(max-width:480px){.card{min-height:560px;padding:28px 20px}.buttons button{width:100%}}
+  .cake-wrap{margin:26px auto 18px;display:flex;justify-content:center;align-items:flex-end;min-height:190px}
+  .cake{position:relative;width:210px;height:125px}
+  .cake-top{position:absolute;top:30px;left:8px;width:194px;height:48px;border-radius:50%;
+    background:#f6dfc7;border:3px solid #c49a78;z-index:3}
+  .cake-side{position:absolute;top:52px;left:8px;width:194px;height:66px;
+    background:linear-gradient(90deg,#d9b18e,#f0d2b5 48%,#c99c78);
+    border:3px solid #c49a78;border-top:0;border-radius:0 0 18px 18px;z-index:2}
+  .icing{position:absolute;top:48px;left:8px;width:194px;height:28px;z-index:4}
+  .icing:before{content:"";position:absolute;inset:0;background:#fff8ed;border-radius:0 0 50% 50%}
+  .icing span{position:absolute;top:10px;width:17px;height:24px;background:#fff8ed;border-radius:0 0 12px 12px}
+  .icing span:nth-child(1){left:28px}.icing span:nth-child(2){left:78px;height:30px}
+  .icing span:nth-child(3){left:132px;height:21px}
+  .candle{position:absolute;top:0;width:9px;height:38px;background:repeating-linear-gradient(45deg,#fff 0 5px,#b99575 5px 9px);
+    border-radius:4px;z-index:5}
+  .candle:nth-child(1){left:62px}.candle:nth-child(2){left:101px;top:-8px}.candle:nth-child(3){left:140px}
+  .flame{position:absolute;top:-17px;left:1px;width:8px;height:14px;background:#e8a64e;border-radius:50% 50% 50% 0;
+    transform:rotate(-45deg);box-shadow:0 0 13px #efb85c;animation:flicker .7s infinite alternate}
+  @keyframes flicker{to{transform:rotate(-38deg) scale(.85);opacity:.75}}
+  .cake-caption{font-size:14px;color:#9b8067;font-style:italic}
+  @media(prefers-reduced-motion:reduce){.bigkiss{animation:none}.page{animation:none}.flame{animation:none}}
+</style>
+</head>
+<body>
+<div class="sparkles" id="sparkles" aria-hidden="true"></div>
+<main class="wrap">
+<section class="card">
+  <div class="page active" id="page1">
+    <div class="eyebrow">A little surprise, made with all my love</div>
+    <span class="bigkiss">💋</span>
+    <h1>Happy Birthday,<br>My Sona!</h1>
+    <p>To my beautiful girl, my Nunu, my sweetest Rasmalai…</p>
+    <div class="divider">♡ ♥️ ♡</div>
+    <p>Today the whole world gets to celebrate you, but my heart celebrates you every single day.</p>
+    <div class="buttons"><button class="primary" onclick="showPage(2)">Open your little love letter 💌</button></div>
+    <div class="counter">PAGE 1 OF 3</div>
+  </div>
+
+  <div class="page" id="page2">
+    <div class="eyebrow">From my heart to yours</div>
+    <h2>My dearest Nunu…</h2>
+    <p>You are more than beautiful. You are the smile that makes an ordinary day feel special, the warmth I look for, and the sweetest thought that visits my mind.</p>
+    <div class="note">
+      <p>My Rasmalai, if I could wrap my heart in a gift box and give it to you, I would. Because a little piece of my heart lives with you — and it always will. ❤️</p>
+    </div>
+    <p>I hope this new year of your life brings you endless happiness, peaceful days, big dreams, and all the love you deserve.</p>
+    <div class="signature">Always yours, with a thousand kisses 💋</div>
+    <div class="buttons">
+      <button class="secondary" onclick="showPage(1)">← Back</button>
+      <button class="primary" onclick="showPage(3)">One last surprise 😘</button>
+    </div>
+    <div class="counter">PAGE 2 OF 3</div>
+  </div>
+
+  <div class="page" id="page3">
+    <div class="eyebrow">A kiss for every reason I love you</div>
+    <span class="bigkiss">😘💋😘</span>
+    <h2>Happy Birthday, Sona!</h2>
+    <p>One kiss for your smile. One for your beautiful heart. One for every little thing that makes you <em>you</em>.</p>
+    <p>And a million more just because I love you, Nunu. ❤️</p>
+    <div class="divider">🤎 💋 🤎</div>
+    <h2 style="font-size:clamp(25px,5vw,38px)">You are my favourite person.</h2>
+    <p>Keep shining, my birthday girl. I’m cheering for you today and every day.</p>
+    <div class="buttons">
+      <button class="secondary" onclick="showPage(2)">← Read again</button>
+      <button class="primary" onclick="kissRain()">Send me more kisses 💋</button>
+      <button class="primary" onclick="showPage(4)">A sweet surprise 🎂</button>
+    </div>
+    <div class="tiny" id="kissMessage">Made with love, just for you.</div>
+    <div class="counter">PAGE 3 OF 4</div>
+  </div>
+
+  <div class="page" id="page4">
+    <div class="eyebrow">One more wish, just for my birthday girl</div>
+    <h2>A little cake for my Sona 🎂</h2>
+    <div class="cake-wrap" aria-label="A three-candle birthday cake">
+      <div class="cake">
+        <div class="candle"><i class="flame"></i></div>
+        <div class="candle"><i class="flame"></i></div>
+        <div class="candle"><i class="flame"></i></div>
+        <div class="cake-top"></div>
+        <div class="cake-side"></div>
+        <div class="icing"><span></span><span></span><span></span></div>
+      </div>
+    </div>
+    <div class="cake-caption">Make a wish, my Nunu… 🤎</div>
+    <div class="divider">♡ 🤎 ♡</div>
+    <p>My Sona, will you accept all the love from</p>
+    <h2 style="font-size:clamp(25px,5vw,38px);line-height:1.45">Neetesh — your Bubu,<br>your Baccha, your love? 🥹</h2>
+    <p>You will always have my heart, my Rasmalai. Happy Birthday, meri jaan. 💋</p>
+    <div class="buttons">
+      <button class="secondary" onclick="showPage(3)">← More kisses</button>
+      <button class="primary" onclick="document.getElementById('answer').textContent='Yesss! Sending all my love and hugs to my Bubu! 🤎😘';kissRain()">Yes, all yours! ❤️</button>
+    </div>
+    <div class="tiny" id="answer">Tap yes to send your Bubu a little birthday love.</div>
+    <div class="counter">PAGE 4 OF 4</div>
+  </div>
+</section>
+</main>
+<script>
+  const layer=document.getElementById("sparkles");
+  let kissTimer=null;
+  function makeKiss(){
+    const el=document.createElement("span");
+    el.className="kiss";
+    el.textContent=["💋","😘","💋","💕"][Math.floor(Math.random()*4)];
+    el.style.left=Math.random()*100+"vw";
+    el.style.fontSize=(22+Math.random()*34)+"px";
+    el.style.animationDuration=(4.5+Math.random()*4.5)+"s";
+    el.style.setProperty("--drift",(Math.random()*150-75)+"px");
+    layer.appendChild(el);
+    setTimeout(()=>el.remove(),9500);
+  }
+  function startKisses(){
+    stopKisses();
+    for(let i=0;i<24;i++)setTimeout(makeKiss,i*115);
+    kissTimer=setInterval(makeKiss,220);
+  }
+  function stopKisses(){
+    if(kissTimer){clearInterval(kissTimer);kissTimer=null;}
+    layer.replaceChildren();
+  }
+  function showPage(n){
+    document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+    document.getElementById("page"+n).classList.add("active");
+    document.body.classList.toggle("page-three",n===3);
+    if(n===3)startKisses();else stopKisses();
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+  function kissRain(){
+    for(let i=0;i<35;i++)setTimeout(makeKiss,i*45);
+    document.getElementById("kissMessage").textContent="A whole screen full of kisses for my Sona! 💋💋💋";
+  }
+</script>
+</body>
+</html>
